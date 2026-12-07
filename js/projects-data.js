@@ -7,6 +7,12 @@ const PROJECTS = [
 	description: "A fun and practical Pebble watchface optimised for battery life & readability.",
   },
   {
+    title: "No Steam Ahead",
+    image: "images/projects/noSteamAhead.jpg",
+    link: "https://adamedmondson.itch.io/nosteamahead",
+	description: "Drive a steam engine with a limited water tank.",
+  },
+  {
     title: "Zoe's Tropes",
     image: "images/projects/zoe.png",
     link: "https://adamedmondson.itch.io/zoetrope",
@@ -31,9 +37,9 @@ const PROJECTS = [
 	description: "An endless run & gun shooter about catching rats around a train station.",
   },
   {
-    title: "No Steam Ahead",
+    title: "Coming Soon",
     image: "images/projects/soon.png",
     link: "",
-	description: "Coming Soon.",
+	description: "More projects are on the way!",
   },
 ];
