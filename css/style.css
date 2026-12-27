@@ -296,6 +296,100 @@ main {
   font-size: 0.9rem;
 }
 
+/*Blog*/
+
+.post-header .name { font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+
+.post-list, .post { max-width: 780px; margin: 0 auto; padding: 36px 0 44px; }
+
+.post-row {
+  display: block;
+  padding: 18px 2px;
+  border-bottom: 1px dashed var(--dash);
+  color: inherit;
+  text-decoration: none;
+}
+.post-row-title { margin: 0; color: var(--green); font-size: 1.1rem; font-weight: 700; }
+.post-row-subtitle { margin: 4px 0; color: var(--text); font-size: 0.9rem; }
+.post-row-date { color: var(--text-dim); font-size: 0.8rem; }
+.post-row:hover .post-row-title,
+.post-row:focus-visible .post-row-title { text-decoration: underline; }
+
+
+.post h2, .post h3 { color: var(--green); margin: 32px 0 12px; line-height: 1.3; }
+.post h2 { font-size: 1.35rem; }
+.post h3 { font-size: 1.1rem; }
+.post img, .post video, .post iframe { max-width: 100%; border-radius: var(--radius); }
+.post img { height: auto; }
+.post blockquote { margin: 20px 0; padding-left: 16px; border-left: 3px solid var(--green); color: var(--text-dim); }
+.post table { display: block; overflow-x: auto; border-collapse: collapse; }
+.post th, .post td { border: 1px solid var(--dash); padding: 6px 12px; }
+.post code { font-family: inherit; background: var(--bg-card); border-radius: var(--radius); padding: 1px 5px; }
+.post pre { background: var(--bg-card); border: 1px solid #2a2a2a; border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+.post pre code { padding: 0; background: none; }
+
+.post-year { margin: 32px 0 0; }
+
+/* Timeline: one branch per year, an arrow to every post, curved at the end */
+.post-list {
+  --gutter: 90px;      /* line to post text */
+  --arrow-gap: 32px;   /* space between arrow tip and title */
+  --year-half: 44px;   /* room for the year label centred on the line */
+  --arrow-y: 32.5px;  /* middle of the title line */
+  max-width: calc(780px + var(--gutter));
+  padding-left: calc(var(--year-half) + var(--gutter));
+}
+.post-year {
+  width: max-content;
+  margin: 56px 0 8px calc(-1 * var(--gutter));
+  transform: translateX(-50%);
+}
+.post-year:first-child { margin-top: 0; }
+.post-row { position: relative; }
+
+/* Line */
+.post-row::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--gutter) - 1.5px);
+  box-sizing: border-box;
+  top: 0;
+  bottom: -1px; /* bridge the divider */
+  width: 16px;
+  border-left: 3px solid var(--green);
+}
+
+/* Arrow */
+.post-row::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--gutter));
+  top: calc(var(--arrow-y) - 7.5px);
+  width: calc(var(--gutter) - var(--arrow-gap));
+  height: 15px;
+  background: var(--green);
+  clip-path: polygon(0 6px, calc(100% - 14px) 6px, calc(100% - 14px) 0, 100% 50%,
+    calc(100% - 14px) 100%, calc(100% - 14px) 9px, 0 9px);
+}
+
+/* Last post of a year: the line curves round into its arrow */
+.post-row:last-child::after,
+.post-row:has(+ .post-year)::after {
+  bottom: auto;
+  height: calc(var(--arrow-y) + 1.5px);
+  border-bottom: 3px solid var(--green);
+  border-bottom-left-radius: 14px;
+}
+.post-row:last-child::before,
+.post-row:has(+ .post-year)::before {
+  left: calc(-1 * var(--gutter) + 14px); /* start where the curve ends */
+  width: calc(var(--gutter) - var(--arrow-gap) - 14px);
+}
+
+@media (max-width: 600px) {
+  .post-list { --gutter: 46px; --arrow-gap: 14px; }
+}
+
 /*Reduced motion*/
 
 @media (prefers-reduced-motion: reduce) {
